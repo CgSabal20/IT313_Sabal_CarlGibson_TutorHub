@@ -1,23 +1,53 @@
 {
   "expo": {
     "name": "TutorHub",
-    "slug": "TutorHub",
+    "slug": "tutorhub",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "scheme": "tutorhub",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sabal_carlgibson.tutorhub"
     },
     "android": {
+      "package": "com.sabal_carlgibson.tutorhub",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#1E3A8A",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
+      "permissions": [
+        "CAMERA",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "VIBRATE"
+      ],
       "predictiveBackGestureEnabled": false
     },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow TutorHub to access your photo library to set your profile picture."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationPermission": "Allow TutorHub to access your location to verify room check-ins within 200 meters."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#1E3A8A"
+        }
+      ]
+    ],
     "web": {
       "favicon": "./assets/favicon.png"
     }

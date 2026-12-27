@@ -1,7 +1,7 @@
 import * as ImagePicker from 'expo-image-picker';
 import * as Location from 'expo-location';
 import * as Notifications from 'expo-notifications';
-import { Alert, LinkedLinking, Linking } from 'react-native';
+import { Alert, Linking } from 'react-native';
 
 // Configure notification behavior
 Notifications.setNotificationHandler({
@@ -9,6 +9,8 @@ Notifications.setNotificationHandler({
     shouldShowAlert: true,
     shouldPlaySound: true,
     shouldSetBadge: false,
+    shouldShowBanner: true,
+    shouldShowList: true,
   }),
 });
 
@@ -110,7 +112,8 @@ export const deviceService = {
         data: { sessionId },
       },
       trigger: {
-        seconds: 5, // 5 seconds for testing demonstration
+        type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
+        seconds: 5,
       },
     });
 
