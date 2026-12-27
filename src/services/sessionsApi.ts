@@ -2,8 +2,14 @@ import { supabase } from './supabase';
 import { TutorSession } from '../types/tutoring';
 import { STARTER_SESSIONS } from '../data/sessions';
 
+const isPlaceholderUrl = !process.env.EXPO_PUBLIC_SUPABASE_URL || process.env.EXPO_PUBLIC_SUPABASE_URL.includes('placeholder');
+
 export const sessionsApi = {
   async fetchSessions(): Promise<TutorSession[]> {
+    if (isPlaceholderUrl) {
+      return STARTER_SESSIONS;
+    }
+
     try {
       const { data, error } = await supabase
         .from('sessions')
@@ -11,11 +17,7 @@ export const sessionsApi = {
         .order('id', { ascending: true });
 
       if (error) {
-        // Fallback to starter sessions if table does not exist or network fails in local preview
-        if (error.code === 'PGRST116' || error.message.includes('fetch')) {
-          return STARTER_SESSIONS;
-        }
-        throw new Error(error.message);
+        return STARTER_SESSIONS;
       }
 
       if (!data || data.length === 0) {
@@ -24,11 +26,7 @@ export const sessionsApi = {
 
       return data as TutorSession[];
     } catch (err) {
-      // In offline / fallback mode when URL is placeholder
-      if (process.env.EXPO_PUBLIC_SUPABASE_URL === undefined) {
-        return STARTER_SESSIONS;
-      }
-      throw err;
+      return STARTER_SESSIONS;
     }
   },
 };

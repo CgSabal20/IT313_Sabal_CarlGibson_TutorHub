@@ -1,4 +1,8 @@
--- TutorHub Supabase Database Schema
+-- TutorHub Supabase Database Schema (Idempotent)
+
+-- Drop existing tables if re-running
+drop table if exists bookings cascade;
+drop table if exists sessions cascade;
 
 -- 1. Sessions table
 create table sessions (
