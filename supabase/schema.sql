@@ -26,6 +26,8 @@ alter table sessions enable row level security;
 create policy "Anyone can read sessions" on sessions
   for select to anon, authenticated using (true);
 
+grant select on sessions to anon, authenticated;
+
 -- 2. Bookings table
 create table bookings (
   id bigint generated always as identity primary key,
@@ -52,6 +54,8 @@ create policy "Users can update own bookings" on bookings
 
 create policy "Users can delete own bookings" on bookings
   for delete to authenticated using (auth.uid() = user_id);
+
+grant select, insert, update, delete on bookings to authenticated;
 
 -- 3. Starter data (8 tutoring sessions)
 insert into sessions
