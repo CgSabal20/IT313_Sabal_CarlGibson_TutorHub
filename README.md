@@ -1,8 +1,6 @@
 # TutorHub · Campus Peer Tutoring Mobile App
 
 
----
-
 ## Features (User's Point of View)
 1. **Authentication**: Secure sign-in, sign-up, and session persistence powered by Supabase Auth with friendly validation messages.
 2. **Tutoring Sessions Discovery**: Browse 8 tutoring sessions with search by subject or tutor and category filter chips (Programming, Math, Science, Languages, Business).
