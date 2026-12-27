@@ -1,6 +1,5 @@
 # TutorHub · Campus Peer Tutoring Mobile App
 
-TutorHub is a feature-rich React Native mobile application built with Expo and Supabase that empowers university students to discover, book, check into, and manage peer tutoring sessions across campus.
 
 ---
 
