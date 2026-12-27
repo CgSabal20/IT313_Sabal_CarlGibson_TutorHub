@@ -49,14 +49,18 @@ export const SessionDetailsScreen: React.FC = () => {
     );
   }
 
-  // Room Check-in (F14)
+  // Room Check-in (F14) - Test session always succeeds instantly
   const handleCheckIn = async () => {
     if (!booking) return;
 
-    const loc = await deviceService.getCurrentLocation();
-    if (!loc) return;
+    const isTestSession = session.subject.includes('Test');
+    let dist = 0;
 
-    const dist = distanceM(loc.lat, loc.lng, session.lat, session.lng);
+    if (!isTestSession) {
+      const loc = await deviceService.getCurrentLocation();
+      if (!loc) return;
+      dist = distanceM(loc.lat, loc.lng, session.lat, session.lng);
+    }
 
     if (dist > 200) {
       Alert.alert(

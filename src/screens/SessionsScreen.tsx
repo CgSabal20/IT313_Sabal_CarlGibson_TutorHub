@@ -19,7 +19,7 @@ import { hasConflict } from '../utils/hasConflict';
 import { SessionCard } from '../components/SessionCard';
 import { FilterChip } from '../components/FilterChip';
 import { StatusView } from '../components/StatusView';
-import { Category, TutorSession } from '../types/tutoring';
+import { Category } from '../types/tutoring';
 
 const CATEGORIES: (Category | 'All')[] = [
   'All',
@@ -64,50 +64,6 @@ export const SessionsScreen: React.FC = () => {
     navigation.navigate('SessionDetails', { sessionId });
   }, [navigation]);
 
-  const renderHeader = () => (
-    <View style={styles.headerContainer}>
-      {/* Search Input (F4) */}
-      <View style={styles.searchContainer}>
-        <TextInput
-          style={styles.searchInput}
-          placeholder="Search by subject or tutor..."
-          placeholderTextColor="#94A3B8"
-          value={searchQuery}
-          onChangeText={setSearchQuery}
-        />
-        {(searchQuery.length > 0 || category !== 'All') && (
-          <Pressable onPress={clearFilters} style={styles.clearButton}>
-            <Text style={styles.clearButtonText}>Clear</Text>
-          </Pressable>
-        )}
-      </View>
-
-      {/* Category Chips (F4) */}
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.chipsContainer}
-      >
-        {CATEGORIES.map((cat) => (
-          <FilterChip
-            key={cat}
-            label={cat}
-            selected={category === cat}
-            onPress={() => setCategory(cat)}
-          />
-        ))}
-      </ScrollView>
-
-      {/* Count Header (F3) */}
-      <View style={styles.countRow}>
-        <Text style={styles.countText}>
-          {filteredSessions.length}{' '}
-          {filteredSessions.length === 1 ? 'session' : 'sessions'} available
-        </Text>
-      </View>
-    </View>
-  );
-
   if (isLoading) {
     return <StatusView loading />;
   }
@@ -123,10 +79,50 @@ export const SessionsScreen: React.FC = () => {
 
   return (
     <View style={styles.container}>
+      {/* Fixed Search & Filter Header (Outside FlatList to prevent keyboard focus loss) */}
+      <View style={styles.headerContainer}>
+        <View style={styles.searchContainer}>
+          <TextInput
+            style={styles.searchInput}
+            placeholder="Search by subject or tutor..."
+            placeholderTextColor="#94A3B8"
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+          />
+          {(searchQuery.length > 0 || category !== 'All') && (
+            <Pressable onPress={clearFilters} style={styles.clearButton}>
+              <Text style={styles.clearButtonText}>Clear</Text>
+            </Pressable>
+          )}
+        </View>
+
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.chipsContainer}
+        >
+          {CATEGORIES.map((cat) => (
+            <FilterChip
+              key={cat}
+              label={cat}
+              selected={category === cat}
+              onPress={() => setCategory(cat)}
+            />
+          ))}
+        </ScrollView>
+
+        <View style={styles.countRow}>
+          <Text style={styles.countText}>
+            {filteredSessions.length}{' '}
+            {filteredSessions.length === 1 ? 'session' : 'sessions'} available
+          </Text>
+        </View>
+      </View>
+
+      {/* Session List */}
       <FlatList
         data={filteredSessions}
         keyExtractor={(item) => item.id.toString()}
-        ListHeaderComponent={renderHeader}
         renderItem={({ item }) => {
           const isBooked = bookedSessionIds.has(item.id);
           const conflicting = !isBooked && !!hasConflict(item, bookedSessionsList);

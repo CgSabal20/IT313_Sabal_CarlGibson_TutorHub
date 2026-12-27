@@ -24,7 +24,7 @@ export const AppTabs: React.FC = () => {
         tabBarIcon: ({ color, size }) => {
           let iconName: keyof typeof Ionicons.glyphMap = 'book';
           if (route.name === 'Sessions') {
-            iconName = 'search';
+            iconName = 'book';
           } else if (route.name === 'MyBookings') {
             iconName = 'calendar';
           } else if (route.name === 'Profile') {

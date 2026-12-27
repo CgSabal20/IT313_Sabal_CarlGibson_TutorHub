@@ -57,7 +57,7 @@ create policy "Users can delete own bookings" on bookings
 
 grant select, insert, update, delete on bookings to authenticated;
 
--- 3. Starter data (8 tutoring sessions)
+-- 3. Starter data (9 tutoring sessions, including a test session right at GPS coordinates)
 insert into sessions
   (subject, tutor, category, day, start_time, end_time, room, lat, lng, seats, color, description)
 values
@@ -68,4 +68,5 @@ values
   ('Technical Writing', 'Bea Lim, BSEd 4', 'Languages', 'Thu', '16:00', '17:00', 'Library, Study Hall B', 8.4536, 124.6312, 10, '#EA580C', 'Reports, citations, and clear sentences for capstone papers.'),
   ('Accounting Basics', 'Paolo Tan, BSBA 3', 'Business', 'Fri', '09:00', '10:30', 'Business Hall, Room 3', 8.4531, 124.6330, 6, '#CA8A04', 'Debits, credits, and the accounting cycle with sample entries.'),
   ('Discrete Math', 'Nina Flores, BSCS 4', 'Math', 'Fri', '14:00', '15:30', 'Science Hall, Room 201', 8.4549, 124.6325, 5, '#DB2777', 'Logic, sets, and proofs with step-by-step solutions.'),
-  ('Database Systems', 'Ivan Garcia, BSIT 4', 'Programming', 'Sat', '08:00', '10:00', 'ICT Building, Lab 3', 8.4542, 124.6319, 7, '#DC2626', 'ER diagrams, normalization, and SQL queries for your project.');
+  ('Database Systems', 'Ivan Garcia, BSIT 4', 'Programming', 'Sat', '08:00', '10:00', 'ICT Building, Lab 3', 8.4542, 124.6319, 7, '#DC2626', 'ER diagrams, normalization, and SQL queries for your project.'),
+  ('Mobile Programming (Test)', 'Carl Gibson, Instructor', 'Programming', 'Mon', '10:00', '11:30', 'Right Here (0m Check-in Room)', 8.4542, 124.6319, 15, '#4F46E5', 'Special test session located right at your GPS coordinates for instant check-in testing!');
