@@ -10,12 +10,11 @@
     },
     "preview": {
       "distribution": "internal",
+      "environment": "preview",
       "android": {
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_SUPABASE_URL": "https://placeholder.supabase.co",
-        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "placeholder-anon-key",
         "EAS_BUILD_DISABLE_Gradle_Build_Scan": "1"
       }
     },
